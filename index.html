@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>书页间</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+SC:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" id="brand"></a>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换主题"></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <figure class="quote" id="quote">
+        <blockquote id="quoteText"></blockquote>
+        <figcaption id="quoteFrom"></figcaption>
+      </figure>
+      <button class="quote-next" id="quoteNext">换一句</button>
+    </section>
+
+    <section class="shelf">
+      <h2 class="section-title"><span>书 目</span></h2>
+      <div class="book-list" id="bookList">
+        <p class="hint">正在翻书……</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="config.js"></script>
+  <script src="assets/app.js"></script>
+  <script>BookNote.home();</script>
+</body>
+</html>
