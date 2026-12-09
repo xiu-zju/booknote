@@ -10,11 +10,11 @@
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  // 行内格式：**加粗**、*强调*
+  // 行内格式：**加粗**、__下划线__
   function inline(s) {
     return esc(s)
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+      .replace(/__(.+?)__/g, '<u>$1</u>');
   }
 
   function fetchText(url) {
@@ -189,7 +189,6 @@
     })).then(function (books) {
       books = books.filter(Boolean);
       if (!books.length) return loadError(list);
-      $('bookCount').textContent = books.length + (books.length > 1 ? ' books' : ' book');
       list.innerHTML = books.map(function (b, i) {
         var m = b.meta;
         return '<a class="book" href="book.html?b=' + encodeURIComponent(b.slug) + '">' +
@@ -215,20 +214,11 @@
       var m = d.meta;
       document.title = (m.title || slug) + ' · ' + (SITE.title || '书页间');
 
-      var all = d.intro.concat.apply(d.intro, d.entries.map(function (e) { return e.blocks; }));
-      var nEx = all.filter(function (b) { return b.type === 'excerpt'; }).length;
-      var nTh = all.filter(function (b) { return b.type === 'thought'; }).length;
-
       var html = '<header class="book-head">' +
         '<p class="eyebrow">READING NOTES' + (m.date ? ' · ' + esc(m.date) : '') + '</p>' +
         '<h1>' + esc(m.title || slug) + '</h1>' +
         (m.author ? '<p class="author">' + esc(m.author) + '</p>' : '') +
         (m.desc ? '<p class="desc">' + inline(m.desc) + '</p>' : '') +
-        '<div class="meta-row">' +
-          '<span class="m-excerpt">摘录 ' + nEx + '</span>' +
-          '<span class="m-thought">想法 ' + nTh + '</span>' +
-          '<span class="m-days">记录 ' + d.entries.length + ' 次</span>' +
-        '</div>' +
         '</header>';
 
       if (d.intro.length) html += '<div class="intro">' + renderBlocks(d.intro) + '</div>';
