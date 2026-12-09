@@ -117,8 +117,9 @@
     var btn = $('themeToggle');
     var root = document.documentElement;
     function label() {
-      btn.textContent = root.getAttribute('data-theme') === 'dark' ? '昼' : '夜';
-      btn.title = root.getAttribute('data-theme') === 'dark' ? '切换到白天' : '切换到夜晚';
+      var dark = root.getAttribute('data-theme') === 'dark';
+      $('themeLabel').textContent = dark ? 'Light' : 'Dark';
+      btn.title = dark ? '切换到浅色' : '切换到深色';
     }
     label();
     btn.addEventListener('click', function () {
@@ -188,6 +189,7 @@
     })).then(function (books) {
       books = books.filter(Boolean);
       if (!books.length) return loadError(list);
+      $('bookCount').textContent = books.length + (books.length > 1 ? ' books' : ' book');
       list.innerHTML = books.map(function (b, i) {
         var m = b.meta;
         return '<a class="book" href="book.html?b=' + encodeURIComponent(b.slug) + '">' +
@@ -195,7 +197,7 @@
           '<div><h3>' + esc(m.title || b.slug) +
             (m.author ? '<small>' + esc(m.author) + '</small>' : '') + '</h3>' +
             (m.desc ? '<p>' + inline(m.desc) + '</p>' : '') + '</div>' +
-          '<time>' + esc(m.date || '') + '</time>' +
+          '<span class="side"><time>' + esc(m.date || '') + '</time><span class="arrow">→</span></span>' +
         '</a>';
       }).join('');
     });
@@ -213,12 +215,21 @@
       var m = d.meta;
       document.title = (m.title || slug) + ' · ' + (SITE.title || '书页间');
 
+      var all = d.intro.concat.apply(d.intro, d.entries.map(function (e) { return e.blocks; }));
+      var nEx = all.filter(function (b) { return b.type === 'excerpt'; }).length;
+      var nTh = all.filter(function (b) { return b.type === 'thought'; }).length;
+
       var html = '<header class="book-head">' +
+        '<p class="eyebrow">READING NOTES' + (m.date ? ' · ' + esc(m.date) : '') + '</p>' +
         '<h1>' + esc(m.title || slug) + '</h1>' +
         (m.author ? '<p class="author">' + esc(m.author) + '</p>' : '') +
         (m.desc ? '<p class="desc">' + inline(m.desc) + '</p>' : '') +
-        '</header>' +
-        '<div class="legend"><span class="l-excerpt">摘抄</span><span class="l-thought">感想</span></div>';
+        '<div class="meta-row">' +
+          '<span class="m-excerpt">摘录 ' + nEx + '</span>' +
+          '<span class="m-thought">想法 ' + nTh + '</span>' +
+          '<span class="m-days">记录 ' + d.entries.length + ' 次</span>' +
+        '</div>' +
+        '</header>';
 
       if (d.intro.length) html += '<div class="intro">' + renderBlocks(d.intro) + '</div>';
 
