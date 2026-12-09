@@ -76,6 +76,6 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 ## 字体与配色
 
-- 中文：Noto Sans SC（思源黑体）细体，大标题和名言用 200，正文 300
-- 数字与英文点缀：Instrument Serif
+- 中文：Noto Serif SC（思源宋体）细体，名言用 200，正文 300
+- 英文、数字与日期：Cormorant Garamond
 - 摘录 = 陶土橙边框，想法 = 雾蓝边框；颜色都在 `assets/style.css` 最上面，浅色/深色各一组

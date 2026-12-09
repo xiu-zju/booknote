@@ -13,8 +13,8 @@
   --thought: #5577a3;               /* 感想：雾蓝 */
   --thought-soft: rgba(85, 119, 163, .07);
 
-  --sans: "Noto Sans SC", -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --serif: "Instrument Serif", Georgia, serif;   /* 只用在数字和英文点缀上 */
+  --sans: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;   /* 正文：英文 Cormorant，中文思源宋体 */
+  --serif: "Cormorant Garamond", "Noto Serif SC", serif;   /* 数字和日期 */
   --w: 760px;
 }
 
@@ -43,9 +43,9 @@ body {
   color: var(--fg);
   font-family: var(--sans);
   font-weight: 300;
-  font-size: 16px;
-  line-height: 1.85;
-  letter-spacing: .01em;
+  font-size: 17px;
+  line-height: 1.9;
+  letter-spacing: .04em;
   -webkit-font-smoothing: antialiased;
   transition: background-color .4s ease, color .4s ease;
   min-height: 100vh;
@@ -163,8 +163,8 @@ button {
 .quote blockquote {
   font-weight: 200;
   font-size: clamp(1.6rem, 4vw, 2.5rem);
-  line-height: 1.6;
-  letter-spacing: .02em;
+  line-height: 1.8;
+  letter-spacing: .12em;
   max-width: 20em;
 }
 
@@ -226,6 +226,7 @@ button {
 
 .book .no {
   font-family: var(--serif);
+  font-style: italic;
   font-size: 1.3rem;
   color: var(--faint);
   transition: color .25s;
@@ -234,8 +235,8 @@ button {
 
 .book h3 {
   font-weight: 400;
-  font-size: 1.2rem;
-  letter-spacing: .02em;
+  font-size: 1.25rem;
+  letter-spacing: .12em;
 }
 
 .book h3 small {
@@ -257,6 +258,7 @@ button {
   gap: .9rem;
   color: var(--faint);
   font-family: var(--serif);
+  font-style: italic;
   font-size: 1rem;
   white-space: nowrap;
 }
@@ -285,8 +287,8 @@ button {
   margin-top: .6rem;
   font-weight: 300;
   font-size: clamp(2.1rem, 6vw, 3.2rem);
-  line-height: 1.25;
-  letter-spacing: .01em;
+  line-height: 1.3;
+  letter-spacing: .16em;
 }
 
 .book-head .author {
@@ -342,6 +344,7 @@ button {
 .entry-date {
   position: relative;
   font-family: var(--serif);
+  font-style: italic;
   font-weight: 400;
   font-size: 1.15rem;
   color: var(--muted);
@@ -402,7 +405,7 @@ button {
 }
 .thought::before { content: "想法"; color: var(--thought); }
 
-.reading strong { font-weight: 500; color: var(--accent); }
+.reading strong { font-weight: 400; color: var(--accent); }
 .reading em { font-style: normal; background: linear-gradient(transparent 62%, var(--excerpt-soft) 62%); }
 
 /* ============ 页脚 ============ */
@@ -417,7 +420,7 @@ button {
 
 /* ============ 窄屏 ============ */
 @media (max-width: 560px) {
-  body { font-size: 15.5px; }
+  body { font-size: 16px; }
   .book { grid-template-columns: 2.2rem 1fr; }
   .book .side { grid-column: 2; margin-top: -.6rem; font-size: .9rem; }
   .book .arrow { display: none; }
