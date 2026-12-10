@@ -1,6 +1,4 @@
-# 书页间 · 读书摘抄
-
-纯静态网站，不需要安装任何东西，也不需要构建。
+# 书页间
 
 ```
 config.js          ← 网站名、首页名言、书目顺序
@@ -14,7 +12,7 @@ assets/app.js      ← 页面逻辑（一般不用动）
 1. 在 `books/` 里新建一个文件，比如 `books/waldens.md`（文件名用英文或拼音）
 2. 在 `config.js` 的 `books` 里加上 `'waldens'`（放在最前面就会排第一）
 
-书的文件这样写：
+书的文件：
 
 ```markdown
 ---
@@ -73,15 +71,6 @@ python3 -m http.server 8765 --bind 127.0.0.1
 3. 仓库 → Settings → Pages → Source 选 **Deploy from a branch**，分支选 `main`，目录 `/ (root)`，保存
 4. 约一分钟后访问 `https://<你的用户名>.github.io/booknote/`
 
-### 绑定域名 book.showxiu.top
-
-根目录的 `CNAME` 文件已写好域名，不要删。
-
-1. 仓库 → Settings → Pages → Custom domain 填 `book.showxiu.top`，保存
-2. Cloudflare → showxiu.top → DNS → 添加记录：类型 `CNAME`，名称 `book`，目标 `<你的用户名>.github.io`，代理状态选「仅 DNS」（灰色云朵）
-3. 等 Pages 页面显示 DNS 检查通过后，勾选 **Enforce HTTPS**
-
-以后加摘抄：可以在本地改完 `git push`，也可以**直接在 GitHub 网页上点开 md 文件编辑**（手机也行），保存后一两分钟网站就更新了。
 
 ## 字体与配色
 
