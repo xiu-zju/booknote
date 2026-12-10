@@ -8,5 +8,7 @@
   <!-- 封面 -->
   <path d="M176 100 H364 A16 16 0 0 1 380 116 V344 H176 A44 44 0 0 0 132 372 V144 A44 44 0 0 1 176 100 Z" fill="#c8714a"/>
   <!-- 书名 -->
-  <path d="M212 176 H324 M212 214 H284" stroke="#fafaf7" stroke-width="12" stroke-linecap="round"/>
+  <path d="M184 236 H296 M184 274 H254" stroke="#fafaf7" stroke-width="12" stroke-linecap="round"/>
+  <!-- 书签 -->
+  <path d="M302 100 H342 V204 L322 186 L302 204 Z" fill="#f7dcc6"/>
 </svg>
