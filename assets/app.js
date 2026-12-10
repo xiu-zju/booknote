@@ -204,10 +204,23 @@
     });
   }
 
+  // 触屏设备：点一下框放大发光，再点一下或点别处恢复
+  function initTap(el) {
+    if (!matchMedia('(hover: none)').matches) return;
+    el.addEventListener('click', function (e) {
+      if (String(getSelection())) return;      // 正在选中文字时不触发
+      var box = e.target.closest('.excerpt, .thought');
+      var on = el.querySelector('.active');
+      if (on) on.classList.remove('active');
+      if (box && box !== on) box.classList.add('active');
+    });
+  }
+
   /* ---------- 读书页 ---------- */
   function book() {
     common();
     var el = $('reading');
+    initTap(el);
     var slug = new URLSearchParams(location.search).get('b');
     if (!slug) { location.href = './'; return; }
 

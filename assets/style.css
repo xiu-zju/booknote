@@ -349,7 +349,19 @@ button {
   line-height: 1.9;
   transition: transform .35s ease, box-shadow .35s ease;
 }
-/* 悬停时微微放大，周围泛起与边框同色的柔光（只在有鼠标的设备上） */
+/* 微微放大，周围泛起与边框同色的柔光：电脑上悬停，手机上点一下（.active 由 app.js 添加） */
+.excerpt { --glow: var(--excerpt); }
+.thought { --glow: var(--thought); }
+.excerpt,
+.thought { -webkit-tap-highlight-color: transparent; }
+
+.excerpt.active,
+.thought.active {
+  transform: scale(1.015);
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--glow) 22%, transparent),
+    0 0 40px color-mix(in srgb, var(--glow) 16%, transparent);
+}
 @media (hover: hover) {
   .excerpt:hover,
   .thought:hover {
@@ -358,8 +370,6 @@ button {
       0 0 14px color-mix(in srgb, var(--glow) 22%, transparent),
       0 0 40px color-mix(in srgb, var(--glow) 16%, transparent);
   }
-  .excerpt { --glow: var(--excerpt); }
-  .thought { --glow: var(--thought); }
 }
 .excerpt p + p,
 .thought p + p { margin-top: .8em; }
