@@ -344,6 +344,8 @@ button {
   margin-bottom: .9rem;
   border: 1px solid;
   border-radius: 12px;
+  font-size: 15px;      /* 摘录和感想的字号，想再调就改这里 */
+  line-height: 1.9;
 }
 .excerpt p + p,
 .thought p + p { margin-top: .8em; }
@@ -360,7 +362,6 @@ button {
 
 .excerpt {
   border-color: var(--excerpt);
-  font-size: 1.02rem;
 }
 .excerpt::before { content: "摘录"; color: var(--excerpt); }
 
