@@ -6,7 +6,7 @@ window.SITE = {
   title: '书页间',
 
   // 页脚的一句话
-  footer: '在别人的句子里，认出自己。',
+  footer: '',
 
   // 首页上半部分轮播的名言：text 是句子，from 是出处
   quotes: [
@@ -20,7 +20,6 @@ window.SITE = {
   // 书目：填 books/ 文件夹里的文件名（不带 .md），按这里的顺序显示
   // 建议把最新读的放在最前面
   books: [
-    'renjian-cihua',
-    'fusheng-liuji',
+    'baoshiqiongmin',
   ],
 };
