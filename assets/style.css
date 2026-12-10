@@ -345,6 +345,7 @@ button {
   border: 1px solid;
   border-radius: 12px;
   font-size: 15px;      /* 摘录和感想的字号，想再调就改这里 */
+  letter-spacing: .02em; /* 摘录和感想的字间距 */
   line-height: 1.9;
 }
 .excerpt p + p,
