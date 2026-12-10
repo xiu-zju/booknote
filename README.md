@@ -7,7 +7,19 @@ assets/style.css   ← 样式（颜色、字体都在最上面）
 assets/app.js      ← 页面逻辑（一般不用动）
 ```
 
-## 添加一本新书
+## 随手记（手机、电脑都能用）
+
+打开网站的 `/write.html`，选书、写摘抄和感想、点保存，一两分钟后网站更新，不用 pull / push。
+
+- iPhone：先用 Safari 打开，分享 → 添加到主屏幕，**再从主屏幕图标打开**填 token（图标和 Safari 的存储是分开的）
+- token 在 GitHub → Settings → Developer settings → Fine-grained tokens 新建：只选 `booknote` 仓库，Contents 设为 Read and write
+- token 只存在当前设备的浏览器里；设备丢了就去 GitHub 删掉它
+- 没保存成功的内容会留在当前设备上，可以再点一次保存
+- 仓库改名或换账号时，改 `assets/write.js` 开头的 `REPO`
+
+在电脑上改代码之前，先 `git pull` 一次。
+
+## 手动添加一本新书
 
 1. 在 `books/` 里新建一个文件，比如 `books/waldens.md`（文件名用英文或拼音）
 2. 在 `config.js` 的 `books` 里加上 `'waldens'`（放在最前面就会排第一）

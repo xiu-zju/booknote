@@ -1,0 +1,92 @@
+/* 随手记页面 */
+[hidden] { display: none !important; }
+
+.write { padding-top: 1rem; padding-bottom: 4rem; }
+.write h1 { font-weight: 300; font-size: 1.8rem; letter-spacing: .12em; }
+.write .tip { color: var(--muted); margin: .4rem 0 1.2rem; }
+.write .steps { padding-left: 1.3rem; margin-bottom: 1.6rem; }
+.write .steps b { font-weight: 600; }
+.write .steps a { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
+
+fieldset { border: 0; min-width: 0; transition: opacity .3s; }
+fieldset:disabled { opacity: .5; }
+
+/* 手机上字号不能小于 16px，否则 iPhone 点输入框会自动放大页面 */
+.write input,
+.write select,
+.write textarea {
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: .02em;
+  color: var(--fg);
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+}
+.write ::placeholder { color: var(--faint); opacity: 1; }
+[data-theme="dark"] .write { color-scheme: dark; }
+
+.field { display: block; margin-bottom: 1.2rem; }
+.field > span,
+.box > span { display: block; font-size: .8rem; color: var(--muted); }
+.field input,
+.field select {
+  height: 2.6rem;
+  border-bottom: 1px solid var(--line);
+  transition: border-color .25s;
+}
+.field input:focus,
+.field select:focus { border-color: var(--accent); }
+.field option { background: var(--bg); color: var(--fg); }
+
+.row { display: flex; gap: 1.4rem; }
+.row .grow { flex: 1; min-width: 0; }
+
+.new-book {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.2rem 0;
+  margin-bottom: 1.2rem;
+}
+
+.box {
+  display: block;
+  border: 1px solid;
+  border-radius: 12px;
+  padding: .8rem 1.2rem;
+  margin-bottom: .9rem;
+  transition: box-shadow .35s ease;
+}
+.box-excerpt { --glow: var(--excerpt); border-color: var(--excerpt); }
+.box-thought { --glow: var(--thought); border-color: var(--thought); }
+.box > span { color: var(--glow); font-weight: 400; }
+.box:focus-within {
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--glow) 22%, transparent),
+    0 0 40px color-mix(in srgb, var(--glow) 16%, transparent);
+}
+.box textarea { display: block; resize: none; line-height: 1.9; max-height: 60vh; }
+.box input { height: 2.4rem; border-top: 1px solid var(--line); margin-top: .4rem; color: var(--muted); }
+
+.save {
+  width: 100%;
+  margin-top: .6rem;
+  padding: .8rem;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  letter-spacing: .2em;
+  transition: background-color .25s, color .25s;
+}
+.save:hover,
+.save:focus-visible { background: var(--fg); color: var(--bg); }
+
+.status { min-height: 1.9em; margin-top: 1rem; text-align: center; font-size: .9rem; color: var(--muted); }
+.status.error { color: #c0392b; }
+[data-theme="dark"] .status.error { color: #f08a7c; }
+.status a { text-decoration: underline; text-underline-offset: .3em; }
+
+.forget { display: block; margin: 2rem auto 0; font-size: .8rem; color: var(--faint); }
+.forget:hover { color: var(--fg); }

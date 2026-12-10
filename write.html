@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 只允许本站脚本，并且只能连接 GitHub 接口，保护存在浏览器里的 token -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' https://fonts.googleapis.cn https://fonts.googleapis.com; font-src https://fonts.gstatic.cn https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>随手记</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta name="apple-mobile-web-app-title" content="随手记">
+  <script src="assets/theme.js"></script>
+  <script src="assets/fonts.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/write.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="./">← 回到书目</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换主题"><span class="dot"></span><span id="themeLabel"></span></button>
+  </header>
+
+  <main class="wrap write">
+    <!-- 第一次使用：连接 GitHub -->
+    <form id="setup" hidden>
+      <h1>连接 GitHub</h1>
+      <p class="tip">每台设备只需要做一次。token 只保存在这台设备的浏览器里。</p>
+      <ol class="steps">
+        <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub 新建 token</a></li>
+        <li>Repository access 选 <b>Only select repositories</b>，只勾 <b id="repoName"></b></li>
+        <li>Permissions → Contents 选 <b>Read and write</b></li>
+        <li>生成后复制，粘贴到下面</li>
+      </ol>
+      <label class="field">
+        <span>Token</span>
+        <input type="password" id="token" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      </label>
+      <button class="save" type="submit">连接</button>
+      <p class="status" id="setupStatus" role="status"></p>
+    </form>
+
+    <!-- 记录 -->
+    <form id="note" hidden>
+      <fieldset id="fields">
+        <div class="row">
+          <label class="field grow">
+            <span>书</span>
+            <select id="book"></select>
+          </label>
+          <label class="field">
+            <span>日期</span>
+            <input type="date" id="date" required>
+          </label>
+        </div>
+
+        <div id="newBook" class="new-book" hidden>
+          <label class="field"><span>书名</span><input id="newTitle"></label>
+          <label class="field"><span>作者</span><input id="newAuthor"></label>
+          <label class="field"><span>一句话描述</span><input id="newDesc"></label>
+          <label class="field"><span>文件名（拼音或英文，可不填）</span><input id="newSlug" autocapitalize="off" spellcheck="false"></label>
+        </div>
+
+        <label class="box box-excerpt">
+          <span>摘录</span>
+          <textarea id="excerpt" rows="6" placeholder="粘贴或输入摘抄"></textarea>
+          <input id="source" placeholder="出处或页码，可不填">
+        </label>
+
+        <label class="box box-thought">
+          <span>感想</span>
+          <textarea id="thought" rows="3" placeholder="想到什么就写，可不填"></textarea>
+        </label>
+
+        <button class="save" type="submit" id="save">保存</button>
+      </fieldset>
+      <p class="status" id="status" role="status"></p>
+      <button class="forget" type="button" id="forget">移除这台设备上的 token</button>
+    </form>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/write.js"></script>
+</body>
+</html>

@@ -91,7 +91,8 @@
         }
       }
 
-      // 其余 = 摘抄
+      // 其余 = 摘抄（行首的 \ 表示后面的符号就是原文）
+      line = line.replace(/^\\(?=[>＞》\\#—-])/, '');
       if (!block || block.type !== 'excerpt') {
         flush();
         block = { type: 'excerpt', paras: [], src: '' };
@@ -249,5 +250,5 @@
     }).catch(function () { loadError(el); });
   }
 
-  window.BookNote = { home: home, book: book, parse: parse };
+  window.BookNote = { home: home, book: book, parse: parse, common: common };
 })();
