@@ -219,12 +219,14 @@
   }
 
   function showSetup(message) {
+    $('loading').hidden = true;
     $('note').hidden = true;
     $('setup').hidden = false;
     say($('setupStatus'), message || '', !!message);
   }
 
   function showNote() {
+    $('loading').hidden = true;
     $('setup').hidden = true;
     $('note').hidden = false;
     grow($('excerpt'));

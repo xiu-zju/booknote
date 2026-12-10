@@ -90,3 +90,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - 英文、数字与日期：Cormorant Garamond
 - 优先从镜像 `fonts.googleapis.cn` 加载，打不开时自动换成 Google Fonts；设置在 `assets/fonts.js`
 - 摘录 = 陶土橙边框，感想 = 雾蓝边框；颜色都在 `assets/style.css` 最上面，浅色/深色各一组
+
+## 改了 assets 里的文件之后
+
+把三个 html 里的 `?v=2` 一起改成 `?v=3`（每次加一），这样手机和电脑会马上用上新版，不会拿缓存里的旧文件。只写摘抄不用管它。
