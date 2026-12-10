@@ -349,15 +349,17 @@ button {
   line-height: 1.9;
   transition: transform .35s ease, box-shadow .35s ease;
 }
-/* 悬停时微微放大（只在有鼠标的设备上） */
+/* 悬停时微微放大，周围泛起与边框同色的柔光（只在有鼠标的设备上） */
 @media (hover: hover) {
   .excerpt:hover,
   .thought:hover {
     transform: scale(1.015);
-    box-shadow: 0 10px 28px -16px rgba(0, 0, 0, .18);
+    box-shadow:
+      0 0 14px color-mix(in srgb, var(--glow) 22%, transparent),
+      0 0 40px color-mix(in srgb, var(--glow) 16%, transparent);
   }
-  [data-theme="dark"] .excerpt:hover,
-  [data-theme="dark"] .thought:hover { box-shadow: 0 10px 28px -16px rgba(0, 0, 0, .7); }
+  .excerpt { --glow: var(--excerpt); }
+  .thought { --glow: var(--thought); }
 }
 .excerpt p + p,
 .thought p + p { margin-top: .8em; }
