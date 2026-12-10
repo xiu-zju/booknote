@@ -31,11 +31,14 @@
    * desc: 一句话
    * date: 2026.11
    * ---
-   * （这里写的是总体印象，可选）
    * ## 2026-11-03          ← 一条记录的日期
-   * > 摘抄的句子            ← 引用 = 摘抄
-   * > —— 第 23 页           ← 以 —— 开头的引用行 = 出处
-   * 普通段落 = 感想
+   * 直接写的文字            ← 摘抄
+   * —— 第 23 页             ← 以 —— 开头的行 = 上面那段摘抄的出处
+   *
+   * > 感想                  ← 以 > 开头 = 感想
+   *
+   * 空一行 = 新的一个框；直接换行 = 同一个框里分段
+   * 中文输入法下打出的 》 或 ＞ 也当作 >
    */
   function parse(text) {
     text = text.replace(/\r\n?/g, '\n');
@@ -66,27 +69,34 @@
         cur = e.blocks;
         return;
       }
-      if (line.charAt(0) === '>') {
-        var q = line.replace(/^>\s?/, '');
-        if (!block || block.type !== 'excerpt') {
+      if (line === '') { flush(); return; }
+
+      // > 开头 = 感想
+      if (/^[>＞》]/.test(line)) {
+        if (!block || block.type !== 'thought') {
           flush();
-          block = { type: 'excerpt', paras: [''], src: '' };
+          block = { type: 'thought', paras: [], src: '' };
         }
-        if (/^(——|--)/.test(q)) block.src = q.replace(/^(——|--)\s*/, '');
-        else if (q === '') block.paras.push('');
-        else block.paras[block.paras.length - 1] += q;
+        block.paras.push(line.replace(/^[>＞》]\s*/, ''));
         return;
       }
-      if (line === '') {
-        if (block && block.type === 'thought') block.paras.push('');
-        else flush();
-        return;
+
+      // —— 开头 = 出处，归给上面那段摘抄（中间空了一行也可以）
+      if (/^(——|--)/.test(line)) {
+        var target = block || cur[cur.length - 1];
+        if (target && target.type === 'excerpt' && !target.src) {
+          target.src = line.replace(/^[—-]+\s*/, '');
+          flush();
+          return;
+        }
       }
-      if (!block || block.type !== 'thought') {
+
+      // 其余 = 摘抄
+      if (!block || block.type !== 'excerpt') {
         flush();
-        block = { type: 'thought', paras: [''] };
+        block = { type: 'excerpt', paras: [], src: '' };
       }
-      block.paras[block.paras.length - 1] += line;
+      block.paras.push(line);
     });
     flush();
 
@@ -94,15 +104,7 @@
   }
 
   function renderBlocks(blocks) {
-    // 相邻的感想合并成一个框
-    var merged = [];
-    blocks.forEach(function (b) {
-      var last = merged[merged.length - 1];
-      if (last && last.type === 'thought' && b.type === 'thought') {
-        last.paras = last.paras.concat(b.paras);
-      } else merged.push({ type: b.type, paras: b.paras.slice(), src: b.src });
-    });
-    return merged.map(function (b) {
+    return blocks.map(function (b) {
       var ps = b.paras.filter(Boolean).map(function (p) {
         return '<p>' + inline(p) + '</p>';
       }).join('');
