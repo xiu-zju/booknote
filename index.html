@@ -6,8 +6,7 @@
   <title>书页间</title>
   <script>
     (function () {
-      var t = localStorage.getItem('theme') ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var t = localStorage.getItem('theme') || 'light';  // 默认浅色，手动切换后会记住
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
