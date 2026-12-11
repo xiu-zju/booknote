@@ -1,7 +1,7 @@
 /* 随手记页面 */
 [hidden] { display: none !important; }
 
-.write { padding-top: 1rem; padding-bottom: 4rem; }
+.write { padding-top: 1rem; padding-bottom: 2rem; }
 .write h1 { font-weight: 300; font-size: 1.8rem; letter-spacing: .12em; }
 .write .tip { color: var(--muted); margin: .4rem 0 1.2rem; }
 .write .steps { padding-left: 1.3rem; margin-bottom: 1.6rem; }

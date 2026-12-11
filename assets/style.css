@@ -45,6 +45,7 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color .4s ease, color .4s ease;
   min-height: 100vh;
+  min-height: 100dvh;   /* 手机上按实际可见高度算，不把地址栏后面的部分也算进去 */
   display: flex;
   flex-direction: column;
 }
@@ -191,7 +192,7 @@ button {
 .quote-next:hover { color: var(--fg); border-color: var(--fg); }
 
 /* ============ 首页：书目 ============ */
-.shelf { padding-bottom: 5rem; }
+.shelf { padding-bottom: 3rem; }
 
 .book-list {
   display: flex;
@@ -266,7 +267,7 @@ button {
 .book:hover .arrow { opacity: 1; transform: none; }
 
 /* ============ 读书页 ============ */
-.reading { padding-top: 2rem; padding-bottom: 5rem; }
+.reading { padding-top: 2rem; padding-bottom: 3rem; }
 
 .book-head { padding: 3rem 0 2.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
 
@@ -313,6 +314,8 @@ button {
 }
 
 .entry { position: relative; margin-bottom: 3rem; }
+.entry:last-child,
+.entry:last-child > :last-child { margin-bottom: 0; }
 
 .entry-date {
   position: relative;
@@ -424,9 +427,13 @@ button {
   color: var(--faint);
 }
 
+/* 没填页脚文字时不占位置 */
+.footer:empty { display: none; }
+
 /* ============ 窄屏 ============ */
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .shelf, .reading { padding-bottom: 2rem; }
   .book { grid-template-columns: 2.2rem 1fr; padding: 1.3rem 1.2rem; }
   .book .side { grid-column: 2; margin-top: -.6rem; font-size: .9rem; }
   .book .arrow { display: none; }
