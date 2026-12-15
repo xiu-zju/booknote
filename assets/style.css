@@ -63,6 +63,10 @@ button {
 }
 
 ::selection { background: var(--accent); color: #fff; }
+/* 感想框（包括随手记里的输入框）选中文字时用蓝色底 */
+.thought::selection,
+.thought ::selection,
+.box-thought ::selection { background: var(--thought); color: #fff; }
 
 .hint {
   color: var(--muted);
