@@ -434,6 +434,8 @@ button {
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .shelf, .reading { padding-bottom: 2rem; }
+  .reading { padding-top: 0; }
+  .book-head { padding: 1.2rem 0 1.8rem; margin-bottom: 1.8rem; }
   .book { grid-template-columns: 2.2rem 1fr; padding: 1.3rem 1.2rem; }
   .book .side { grid-column: 2; margin-top: -.6rem; font-size: .9rem; }
   .book .arrow { display: none; }
