@@ -27,7 +27,8 @@
 
   <footer class="footer" id="footer"></footer>
 
-  <script src="config.js"></script>
+  <!-- 书目和名言在 config.js 里，每次打开都取最新的，新加的书马上能看到 -->
+  <script>document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');</script>
   <script src="assets/app.js?v=5"></script>
   <script>BookNote.book();</script>
 </body>
