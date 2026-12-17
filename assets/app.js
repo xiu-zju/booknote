@@ -192,10 +192,11 @@
     })).then(function (books) {
       books = books.filter(Boolean);
       if (!books.length) return loadError(list);
+      // 新书排在最上面，编号从最早读的那本（最下面）开始数
       list.innerHTML = books.map(function (b, i) {
         var m = b.meta;
         return '<a class="book" href="book.html?b=' + encodeURIComponent(b.slug) + '">' +
-          '<span class="no">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="no">' + String(books.length - i).padStart(2, '0') + '</span>' +
           '<div><h3>' + esc(m.title || b.slug) +
             (m.author ? '<small>' + esc(m.author) + '</small>' : '') + '</h3>' +
             (m.desc ? '<p>' + inline(m.desc) + '</p>' : '') + '</div>' +
