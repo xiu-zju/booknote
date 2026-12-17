@@ -22,7 +22,7 @@ assets/app.js      ← 页面逻辑（一般不用动）
 ## 手动添加一本新书
 
 1. 在 `books/` 里新建一个文件，比如 `books/waldens.md`（文件名用英文或拼音）
-2. 在 `config.js` 的 `books` 里加上 `'waldens'`（放在最前面就会排第一）
+2. 在 `config.js` 的 `books` 里加上 `'waldens'`（加在最后，首页上就排在最下面）
 
 书的文件：
 

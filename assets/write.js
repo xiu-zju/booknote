@@ -83,7 +83,12 @@
 
   function addSlug(config, slug) {
     if (listSlugs(config).indexOf(slug) >= 0) return config;
-    return config.replace(/(\bbooks\s*:\s*\[)/, function (m) { return m + "\n    '" + slug + "',"; });
+    // 新书加在最后，首页上就排在最下面
+    return config.replace(/(\bbooks\s*:\s*\[)([\s\S]*?)\]/, function (m, head, body) {
+      body = body.trimEnd();
+      if (/['"]$/.test(body)) body += ',';
+      return head + body + "\n    '" + slug + "',\n  ]";
+    });
   }
 
   function newBookText(b, date) {
@@ -200,7 +205,7 @@
     books.forEach(function (b) { sel.add(new Option(b.title, b.slug)); });
     sel.add(new Option('＋ 添加新书', NEW));
     var known = selected === NEW || books.some(function (b) { return b.slug === selected; });
-    sel.value = known ? selected : (books.length ? books[0].slug : NEW);
+    sel.value = known ? selected : (books.length ? books[books.length - 1].slug : NEW);
     $('newBook').hidden = sel.value !== NEW;
   }
 
@@ -278,7 +283,7 @@
     try {
       await save(note);
       if (isNew && !books.some(function (b) { return b.slug === note.slug; })) {
-        books.unshift({ slug: note.slug, title: note.title });
+        books.push({ slug: note.slug, title: note.title });
         localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
       }
       DRAFT_FIELDS.slice(1).forEach(function (k) { $(k).value = ''; });
