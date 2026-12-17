@@ -33,6 +33,7 @@ window.SITE = {
   // 书目：填 books/ 文件夹里的文件名（不带 .md），按这里的顺序显示
   // 建议把最新读的放在最前面
   books: [
+    'yigerendecunzhuan',
     'baoshiqiongmin',
   ],
 };
